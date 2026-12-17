@@ -1,0 +1,7 @@
+# business data and generated outputs never go to git
+*.xlsx
+*.xls
+app/data.js
+dist/
+out/
+__pycache__/
