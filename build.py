@@ -27,7 +27,8 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
-APP = ROOT / "app"
+APP = ROOT / "app"          # web app sources (index.html, vendor/)
+OUT_ROOT = ROOT             # where out/ and dist/ are written (launcher.py overrides both)
 
 # ---------------------------------------------------------------- columns
 C_ID = "شناسه فروشگاه"
@@ -279,7 +280,7 @@ def build(xlsx, stations_csv=None):
     print(f"actions rows used : {len(actions)}  unmatched codes: {unmatched}")
     print(f"stations          : {len(stations)}")
 
-    out = ROOT / "out"
+    out = OUT_ROOT / "out"
     out.mkdir(exist_ok=True)
     with open(out / "coord_issues.csv", "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
@@ -309,10 +310,11 @@ def write_outputs(data, inline=True):
 
     html = re.sub(r'<link rel="stylesheet" href="([^"]+)">', css, html)
     html = re.sub(r'<script src="([^"]+)"></script>', script, html)
-    dist = ROOT / "dist"
+    dist = OUT_ROOT / "dist"
     dist.mkdir(exist_ok=True)
     (dist / "store-map.html").write_text(html, encoding="utf-8")
     print(f"wrote dist/store-map.html ({len(html) / 1024:.0f} KB) - single file, open it in a browser")
+    return dist / "store-map.html"
 
 
 if __name__ == "__main__":
