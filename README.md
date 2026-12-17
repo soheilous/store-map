@@ -48,7 +48,7 @@ Leaflet 1.9.4 (BSD-2-Clause) در `app/vendor/leaflet`. داده نقشه پای
 
 ## اجرا در ویندوز بدون پایتون (StoreMap.exe)
 
-فایل `StoreMap.exe` را از بخش Actions گیتهاب (آخرین اجرای «Build Windows exe»، قسمت Artifacts) دانلود کنید.
+فایل `StoreMap.exe` را از [Releases → latest](https://github.com/soheilous/store-map/releases/latest) دانلود کنید.
 روی آن دوبار کلیک کنید و فایل اکسل را انتخاب کنید (یا اکسل را روی exe بکشید و رها کنید).
 نقشه در پوشه `store-map-output` کنار فایل اکسل ساخته می‌شود و خودکار در مرورگر باز می‌شود.
 exe با هر push به main روی ویندوز ساخته می‌شود (`.github/workflows/windows-exe.yml`، `launcher.py`).
